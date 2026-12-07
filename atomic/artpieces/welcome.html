@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Welcome to Atomic Motors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#e9ecee; --card:#fff; --ink:#14202b; --muted:#5a6772; --line:#cdd3d8; --accent:#c41222; --accent-ink:#fff; --photo:#dde2e6; --floor:#f6f7f8; --room:#e4e8eb; --empty:#9aa5ae; --door:#2f6fb3;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",Arial,Helvetica,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f161c; --card:#18222b; --ink:#eef1f3; --muted:#9aa7b2; --line:#2c3a46; --accent:#ff4a58; --accent-ink:#14202b; --photo:#223039; --floor:#1d2933; --room:#26343f; --empty:#5d6c78; --door:#6fb0f0; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 16px 40px}
+.wrap{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+.brand a{color:inherit;text-decoration:none}.brand b{color:var(--accent)}
+.tn{display:flex;gap:14px}.tn a[aria-current="page"]{color:var(--ink);border-bottom:2px solid var(--accent)}
+.brand a:focus-visible,.chips button:focus-visible,.item:focus-visible,#q:focus-visible,.shop:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(24px,8vw,34px);line-height:1.1}
+.sub{margin:0;color:var(--muted)}
+#q{width:100%;font:16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.chips button{flex:0 0 auto;font:600 14px var(--body);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:300px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.item{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+.thumb{aspect-ratio:1/1;background:var(--photo);display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb span{color:var(--muted);font-size:13px}
+.meta{padding:8px 10px 10px;border-top:1px solid var(--line)}
+.meta .sku{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.05em;line-height:1.1}
+.meta .t{font-size:14px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta .w{font-size:12px;color:var(--muted);margin-top:2px}
+.meta .p{font-family:var(--display);font-weight:700;font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums}
+.adm{display:block;text-align:center;text-decoration:none;font:600 15px var(--body);color:var(--ink);background:var(--card);border:1px dashed var(--muted);border-radius:4px;padding:10px}.adm small{color:var(--muted);font-weight:400}.adm:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hs{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}.hs input{width:20px;height:20px;accent-color:var(--accent)}
+.msg{padding:24px 16px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.shop{display:block;text-align:center;text-decoration:none;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);background:var(--card);border-radius:4px;padding:10px}
+.foot{font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(28px,9vw,44px)}
+.lead{margin:0;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat3{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 6px;text-align:center;min-width:0}
+.stat3 small{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.stat3 b{display:block;font:700 clamp(26px,9vw,38px)/1.1 var(--display);color:var(--accent)}
+.stat3 span{display:block;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.note{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+h2{margin:0;font:600 24px var(--display);letter-spacing:.04em;text-transform:uppercase}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+svg{display:block;width:100%;height:auto;aspect-ratio:800/1060}
+.road{fill:var(--room)}.lot{fill:var(--floor)}.pave{fill:var(--room);opacity:.55}.stripe{stroke:var(--empty);stroke-width:2;opacity:.6}.dash{stroke:var(--empty);stroke-width:3;stroke-dasharray:22 16}.road-t{font:700 30px var(--display);letter-spacing:.12em;fill:var(--muted);text-anchor:middle}.north path{fill:var(--ink)}.north text{font:700 22px var(--body);fill:var(--ink);text-anchor:middle}.tbc{font-style:italic;font-weight:500}.svc{fill:var(--accent);font-weight:700}.vt{font:600 20px var(--body);fill:var(--muted);text-anchor:middle}.route path{fill:none;stroke:var(--accent);stroke-width:5;stroke-dasharray:3 11;stroke-linecap:round}.sm.dl2{fill:var(--door);font-weight:700;font-size:19px}.gift polygon{fill:var(--accent);stroke:#fff;stroke-width:2}.star2 polygon{fill:var(--door);stroke:#fff;stroke-width:2}.sm.sv{fill:var(--door);font-weight:700;font-size:29px}.sm.gl{fill:var(--accent);font-weight:700;font-size:29px}.plane path{fill:var(--ink)}.split{stroke:var(--accent);stroke-width:3;stroke-dasharray:8 6}.sm.on{fill:var(--accent)}
+.bld{fill:var(--room);stroke:var(--empty);stroke-width:3}
+.bld.on{fill:var(--card);stroke:var(--accent);stroke-width:5}
+svg a:hover .bld.on,svg a:focus .bld.on{stroke-width:8}
+svg a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bl{font:700 62px var(--display);fill:var(--muted);text-anchor:middle}
+.on-t .bl,.bl.on{fill:var(--accent)}
+.sm{font:600 21px var(--body);fill:var(--muted);text-anchor:middle}
+.door{stroke:var(--door);stroke-width:8;stroke-linecap:butt}
+.dl{font:700 22px var(--body);fill:var(--door);text-anchor:middle}
+.pin{fill:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+@media (max-width:300px){.cards{grid-template-columns:minmax(0,1fr)}}
+.cards li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.cards li.off{color:var(--muted)}
+.cards b{font:700 24px var(--display);letter-spacing:.04em;display:block}
+.cards a{color:var(--accent);font-weight:600}
+.btns{display:grid;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font:700 20px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:12px;border-radius:4px;border:2px solid var(--ink);color:var(--ink);background:var(--card)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="common.css">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c41222">
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="welcome.html"><b>Atomic</b> Motors</a><span class="tn"><a href="home.html" data-i18n="nav_all"></a><a href="welcome.html#map" data-i18n="nav_map"></a><a href="picks.html"><span data-i18n="nav_picks"></span> <span id="pickCount"></span></a><select id="lang"></select></span></div>
+  <div class="hero"><h1 data-i18n="w_title"></h1></div>
+  <p class="lead" data-i18n="w_lead"></p>
+  <div class="stats">
+    <div class="stat3"><small data-i18n="w_about"></small><b>4</b><span data-i18n="w_bld"></span></div>
+    <div class="stat3"><small data-i18n="w_about"></small><b>300</b><span data-i18n="w_cars"></span></div>
+    <div class="stat3"><small data-i18n="w_about"></small><b>3,000</b><span data-i18n="w_art"></span></div>
+  </div>
+  <h2 data-i18n="w_map_h"></h2>
+  <p class="sub" data-i18n="w_map_hint"></p>
+  <div class="mapbox" id="map">
+    <svg viewBox="0 0 800 1060" role="group" data-i18n-aria="w_bld_aria">
+      <rect class="lot" x="0" y="0" width="800" height="1060"/>
+      <rect class="pave" x="226" y="196" width="440" height="690" rx="6"/>
+      <g class="stripe"><line x1="270" y1="230" x2="270" y2="264"/><line x1="298" y1="230" x2="298" y2="264"/><line x1="326" y1="230" x2="326" y2="264"/><line x1="354" y1="230" x2="354" y2="264"/><line x1="382" y1="230" x2="382" y2="264"/><line x1="410" y1="230" x2="410" y2="264"/><line x1="438" y1="230" x2="438" y2="264"/><line x1="466" y1="230" x2="466" y2="264"/><line x1="494" y1="230" x2="494" y2="264"/><line x1="522" y1="230" x2="522" y2="264"/><line x1="550" y1="230" x2="550" y2="264"/><line x1="578" y1="230" x2="578" y2="264"/><line x1="606" y1="230" x2="606" y2="264"/><line x1="634" y1="230" x2="634" y2="264"/><line x1="270" y1="330" x2="270" y2="364"/><line x1="298" y1="330" x2="298" y2="364"/><line x1="326" y1="330" x2="326" y2="364"/><line x1="354" y1="330" x2="354" y2="364"/><line x1="382" y1="330" x2="382" y2="364"/><line x1="410" y1="330" x2="410" y2="364"/><line x1="438" y1="330" x2="438" y2="364"/><line x1="466" y1="330" x2="466" y2="364"/><line x1="494" y1="330" x2="494" y2="364"/><line x1="522" y1="330" x2="522" y2="364"/><line x1="550" y1="330" x2="550" y2="364"/><line x1="578" y1="330" x2="578" y2="364"/><line x1="606" y1="330" x2="606" y2="364"/><line x1="634" y1="330" x2="634" y2="364"/><line x1="270" y1="430" x2="270" y2="464"/><line x1="298" y1="430" x2="298" y2="464"/><line x1="326" y1="430" x2="326" y2="464"/><line x1="354" y1="430" x2="354" y2="464"/><line x1="382" y1="430" x2="382" y2="464"/><line x1="410" y1="430" x2="410" y2="464"/><line x1="438" y1="430" x2="438" y2="464"/><line x1="466" y1="430" x2="466" y2="464"/><line x1="494" y1="430" x2="494" y2="464"/><line x1="522" y1="430" x2="522" y2="464"/><line x1="550" y1="430" x2="550" y2="464"/><line x1="578" y1="430" x2="578" y2="464"/><line x1="606" y1="430" x2="606" y2="464"/><line x1="634" y1="430" x2="634" y2="464"/></g>
+      <rect class="road" x="0" y="930" width="800" height="130"/>
+      <line class="dash" x1="0" y1="995" x2="800" y2="995"/>
+      <text class="road-t" x="400" y="968">W Sunset Rd</text>
+      <g class="north" transform="translate(745 60)"><path d="M0 -34L12 6L0 -2L-12 6Z"/><text x="0" y="34">N</text></g>
+      <a id="bA"><rect class="bld" x="201" y="80" width="443" height="104" rx="6"/><text class="bl" x="248" y="136">A</text><line class="split" x1="422" y1="80" x2="422" y2="184"/></a>
+      <text class="sm" x="335" y="170" data-i18n="w_show"></text>
+      <text class="sm tbc" x="533" y="140" data-i18n="w_tbc"></text>
+      <a id="bB" href="map.html"><rect class="bld on" x="104" y="259" width="120" height="570" rx="6"/><line class="split" x1="104" y1="601" x2="224" y2="601"/><text class="bl on" x="164" y="340">B</text></a>
+      <g class="star2"><polygon points="164,372 171,389 190,390 175,402 180,420 164,410 148,420 153,402 138,390 157,389"/></g>
+      <text class="sm sv" x="240" y="404" style="text-anchor:start" data-i18n="w_service"></text>
+      <text class="vt" transform="translate(171 540) rotate(-90)" data-i18n="w_garage"></text>
+      <text class="vt" transform="translate(171 715) rotate(-90)" data-i18n="w_show"></text>
+      <line class="door" x1="224" y1="772" x2="224" y2="818"/>
+      <text class="sm dl2" x="232" y="858" style="text-anchor:end" data-i18n="w_entrance"></text>
+      <text class="sm on" x="164" y="896" data-i18n="w_art_map"></text>
+      <a id="bC"><rect class="bld" x="297" y="564" width="163" height="201" rx="6"/><text class="bl" x="378" y="690">C</text></a>
+      <g class="gift"><polygon points="452,731 459,748 478,749 463,761 468,779 452,769 436,779 441,761 426,749 445,748"/></g>
+      <g class="route"><path d="M326 765V590H432V738"/></g>
+      <line class="door" x1="304" y1="765" x2="348" y2="765"/>
+      <text class="sm dl2" x="312" y="800" data-i18n="w_entrance"></text>
+      <text class="sm gl" x="470" y="838" data-i18n="w_gift"></text>
+      <text class="sm" x="378" y="524" data-i18n="w_show"></text>
+      <line class="door" x1="356" y1="564" x2="400" y2="564"/>
+      <text class="sm dl2" x="378" y="550" data-i18n="w_entrance"></text>
+      <a id="bD"><rect class="bld" x="630" y="627" width="72" height="195" rx="6"/><text class="bl" x="666" y="735" style="font-size:52px">D</text></a>
+      <text class="sm" x="620" y="700" style="text-anchor:end;font-size:18px" data-i18n="w_show"></text>
+      <g class="plane" transform="translate(666 660)"><path d="M0 -18L5 -4L22 6L22 11L5 7L3 15L9 19L9 22L0 20L-9 22L-9 19L-3 15L-5 7L-22 11L-22 6L-5 -4Z"/></g>
+      <text class="sm" x="666" y="615" data-i18n="w_plane" style="font-size:19px"></text>
+    </svg>
+  </div>
+  <ul class="cards">
+    <li class="off"><b data-b="A"></b><span data-i18n="soon"></span></li>
+    <li><b data-b="B"></b><a href="map.html" data-i18n="w_btn_map"></a></li>
+    <li class="off"><b data-b="C"></b><span data-i18n="w_gift_here"></span></li>
+    <li class="off"><b data-b="D"></b><span data-i18n="soon"></span></li>
+  </ul>
+  <div class="note" style="border-color:var(--accent);border-width:2px" data-i18n="w_service_note"></div>
+  <div class="note" data-i18n="w_gift_note"></div>
+  <div class="note" data-i18n="w_gift_path"></div>
+  <div class="note" data-i18n="w_back_note"></div>
+  <div class="note" data-i18n="w_mech"></div>
+  <div class="note" data-i18n="w_plane_note"></div>
+  <div class="note" data-i18n="w_hang"></div>
+  <div class="note" data-i18n="w_noprice"></div>
+  <div class="note" data-i18n="w_guide"></div>
+  <div class="btns"><a class="btn main" href="home.html" data-i18n="w_btn_art"></a><a class="btn" href="scan.html" data-i18n="nav_scan"></a><a class="btn" href="map.html" data-i18n="w_btn_map"></a><a class="btn" href="https://dratomics.com/" target="_blank" rel="noopener" data-i18n="shop"></a></div>
+  <div class="foot" data-i18n="w_demo"></div>
+</div>
+<script src="common.js"></script>
+<script>
+(function(){
+  function shrink(){var x=window.innerWidth;document.body.style.zoom=(x>0&&x<300)?(x/340):""}
+  shrink();window.addEventListener("resize",shrink);
+  function toMap(){if(location.hash==="#map"){var m=document.getElementById("map");setTimeout(function(){m.scrollIntoView({block:"center"})},60)}}
+  toMap();window.addEventListener("hashchange",toMap);window.addEventListener("load",toMap);
+  [].forEach.call(document.querySelectorAll("[data-b]"),function(e){e.textContent=AM.T("bld_n",{b:e.getAttribute("data-b")})});
+  [].forEach.call(document.querySelectorAll("svg .sm[data-b]"),function(e){e.textContent=AM.T("soon")});
+})();
+</script>
+</body>
+</html>
