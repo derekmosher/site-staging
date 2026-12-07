@@ -52,7 +52,7 @@
     "agency": "Wynn Resorts",
     "client": "Wynn Resorts",
     "title": "HTML5 Banner Ads",
-    "description": "I did thousands of banners for Wynn Resorts. Most were driven by spreadsheets that populated the images and text, and the text fields automatically resized themselves to fit different lengths.",
+    "description": "I did thousands of banners for Wynn Resorts. To keep up with that volume, I built a data-driven system: I created and maintained the spreadsheets that held the images and text, and set them up in Google Studio to populate the ads automatically. The text fields resized themselves to fit different lengths.",
     "hasImages": false,
     "hasBanners": true,
     "hasVideo": false,
